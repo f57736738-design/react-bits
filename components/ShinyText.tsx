@@ -131,5 +131,3 @@ const ShinyText: React.FC<ShinyTextProps> = ({
 };
 
 export default ShinyText;
-//   plugins: [],
-// };

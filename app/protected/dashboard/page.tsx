@@ -1,9 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import GlassSurface from '@/components/GlassSurface'
-import SpotlightCard from '@/components/SpotlightCard'
-import GradientText from '@/components/GradientText'
-import CountUp from '@/components/CountUp'
+import Link from 'next/link'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -44,112 +41,101 @@ export default async function DashboardPage() {
   }
 
   // Fetch dashboard stats
-  const { data: playersCount } = await supabase
+  const { count: playersCount } = await supabase
     .from('players')
-    .select('count', { count: 'exact' })
-    .eq('club_id', userType === 'club' ? user.id : null)
+    .select('*', { count: 'exact', head: true })
 
-  const { data: matchesCount } = await supabase
+  const { count: matchesCount } = await supabase
     .from('matches')
-    .select('count', { count: 'exact' })
-    .eq('home_club_id', userType === 'club' ? user.id : null)
+    .select('*', { count: 'exact', head: true })
 
-  const { data: goalsCount } = await supabase
+  const { count: goalsCount } = await supabase
     .from('goal_events')
-    .select('count', { count: 'exact' })
+    .select('*', { count: 'exact', head: true })
 
   return (
     <div className="p-6 space-y-6">
       {/* Welcome Section */}
-      <GlassSurface className="p-8">
-        <h1 className="text-4xl font-bold mb-2">
-          <GradientText 
-            colors={['#3b82f6', '#8b5cf6']}
-          >
-            Welcome, {userName}!
-          </GradientText>
+      <div className="rounded-2xl border border-gray-800 bg-gray-900/50 backdrop-blur-sm p-8">
+        <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+          Welcome, {userName}!
         </h1>
-        <p className="text-muted">
+        <p className="text-gray-400">
           {userType === 'club' 
             ? 'Manage your team, players, and matches efficiently.'
             : 'Track your performance and career progress.'}
         </p>
-      </GlassSurface>
+      </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <SpotlightCard>
-          <div className="p-6">
-            <p className="text-muted text-sm mb-2">Players</p>
-            <div className="text-4xl font-bold">
-              <CountUp from={0} to={playersCount?.[0]?.count || 0} duration={2} />
-            </div>
-          </div>
-        </SpotlightCard>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-blue-500/50 transition-colors">
+          <p className="text-gray-400 text-sm mb-2">Players</p>
+          <div className="text-4xl font-bold text-white">{playersCount || 0}</div>
+        </div>
 
-        <SpotlightCard>
-          <div className="p-6">
-            <p className="text-muted text-sm mb-2">Matches</p>
-            <div className="text-4xl font-bold">
-              <CountUp from={0} to={matchesCount?.[0]?.count || 0} duration={2} />
-            </div>
-          </div>
-        </SpotlightCard>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-purple-500/50 transition-colors">
+          <p className="text-gray-400 text-sm mb-2">Matches</p>
+          <div className="text-4xl font-bold text-white">{matchesCount || 0}</div>
+        </div>
 
-        <SpotlightCard>
-          <div className="p-6">
-            <p className="text-muted text-sm mb-2">Goals</p>
-            <div className="text-4xl font-bold">
-              <CountUp from={0} to={goalsCount?.[0]?.count || 0} duration={2} />
-            </div>
-          </div>
-        </SpotlightCard>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-pink-500/50 transition-colors">
+          <p className="text-gray-400 text-sm mb-2">Goals</p>
+          <div className="text-4xl font-bold text-white">{goalsCount || 0}</div>
+        </div>
 
-        <SpotlightCard>
-          <div className="p-6">
-            <p className="text-muted text-sm mb-2">Performance</p>
-            <div className="text-4xl font-bold">A+</div>
-          </div>
-        </SpotlightCard>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-green-500/50 transition-colors">
+          <p className="text-gray-400 text-sm mb-2">Performance</p>
+          <div className="text-4xl font-bold text-green-400">A+</div>
+        </div>
       </div>
 
-      {/* Recent Activity */}
+      {/* Quick Actions & System Status */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <GlassSurface className="p-6">
-          <h2 className="text-xl font-bold mb-4">Quick Actions</h2>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+          <h2 className="text-xl font-bold mb-4 text-white">Quick Actions</h2>
           <div className="space-y-3">
-            <a href="/protected/squad" className="block p-3 rounded-lg bg-border/20 hover:bg-border/40 transition-colors">
-              <p className="font-medium">Add Player</p>
-              <p className="text-sm text-muted">Add a new player to your squad</p>
-            </a>
-            <a href="/protected/matches" className="block p-3 rounded-lg bg-border/20 hover:bg-border/40 transition-colors">
-              <p className="font-medium">Schedule Match</p>
-              <p className="text-sm text-muted">Create a new match</p>
-            </a>
-            <a href="/protected/convocatorias" className="block p-3 rounded-lg bg-border/20 hover:bg-border/40 transition-colors">
-              <p className="font-medium">Create Convocatoria</p>
-              <p className="text-sm text-muted">Call up players for upcoming match</p>
-            </a>
+            <Link href="/protected/squad" className="block p-4 rounded-lg bg-gray-800/50 hover:bg-gray-800 transition-colors border border-gray-700 hover:border-blue-500/50">
+              <p className="font-medium text-white">Add Player</p>
+              <p className="text-sm text-gray-400">Add a new player to your squad</p>
+            </Link>
+            <Link href="/protected/matches" className="block p-4 rounded-lg bg-gray-800/50 hover:bg-gray-800 transition-colors border border-gray-700 hover:border-purple-500/50">
+              <p className="font-medium text-white">Schedule Match</p>
+              <p className="text-sm text-gray-400">Create a new match</p>
+            </Link>
+            <Link href="/protected/convocatorias" className="block p-4 rounded-lg bg-gray-800/50 hover:bg-gray-800 transition-colors border border-gray-700 hover:border-pink-500/50">
+              <p className="font-medium text-white">Create Convocatoria</p>
+              <p className="text-sm text-gray-400">Call up players for upcoming match</p>
+            </Link>
           </div>
-        </GlassSurface>
+        </div>
 
-        <GlassSurface className="p-6">
-          <h2 className="text-xl font-bold mb-4">System Status</h2>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-sm">API Status</span>
-              <span className="w-3 h-3 rounded-full bg-green-500"></span>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+          <h2 className="text-xl font-bold mb-4 text-white">System Status</h2>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
+              <span className="text-sm text-gray-300">API Status</span>
+              <span className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="text-sm text-green-400">Online</span>
+              </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm">Database Status</span>
-              <span className="w-3 h-3 rounded-full bg-green-500"></span>
+            <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
+              <span className="text-sm text-gray-300">Database Status</span>
+              <span className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="text-sm text-green-400">Online</span>
+              </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm">Service Status</span>
-              <span className="w-3 h-3 rounded-full bg-green-500"></span>
+            <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
+              <span className="text-sm text-gray-300">Service Status</span>
+              <span className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="text-sm text-green-400">Online</span>
+              </span>
             </div>
           </div>
-        </GlassSurface>
+        </div>
       </div>
     </div>
   )
