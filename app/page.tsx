@@ -8,7 +8,9 @@ import SpotlightCard from '@/components/SpotlightCard'
 export default function HomePage() {
   return (
     <div className="min-h-screen w-full bg-black relative overflow-hidden">
-      <Aurora />
+      <div className="absolute inset-0 pointer-events-none">
+        <Aurora />
+      </div>
       
       {/* Navigation */}
       <nav className="relative z-10 flex items-center justify-between p-4 sm:p-6 max-w-7xl mx-auto">
@@ -30,9 +32,10 @@ export default function HomePage() {
         <div className="text-center mb-16">
           <h1 className="text-5xl sm:text-7xl font-bold mb-6">
             <GradientText 
-              text="Professional Sports Management" 
               colors={['#3b82f6', '#8b5cf6', '#ec4899']}
-            />
+            >
+              Professional Sports Management
+            </GradientText>
           </h1>
           <p className="text-lg sm:text-xl text-muted max-w-3xl mx-auto mb-8">
             Manage your team, track player performance, and organize matches with crystal-clear insights. 

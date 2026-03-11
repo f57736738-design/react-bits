@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 
-@theme {
+@theme inline {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  
   --color-background: #000000;
   --color-foreground: #ffffff;
   --color-primary: #3b82f6;
@@ -8,28 +11,43 @@
   --color-accent: #ec4899;
   --color-muted: #6b7280;
   --color-border: #1f2937;
-  --radius: 12px;
+  --radius-lg: 12px;
 }
 
 * {
-  @apply border-border;
+  border-color: var(--color-border);
 }
 
 html {
-  @apply bg-background text-foreground;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }
 
 body {
-  @apply bg-background text-foreground;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   background-image: 
     radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
     radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
 }
 
 input, textarea, select {
-  @apply bg-black/50 border border-border rounded-lg px-3 py-2 text-white placeholder-muted focus:outline-none focus:border-primary;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: white;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-muted);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
 }
 
 button {
-  @apply transition-all duration-200;
+  transition: all 0.2s;
 }

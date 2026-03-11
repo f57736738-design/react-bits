@@ -64,9 +64,10 @@ export default async function DashboardPage() {
       <GlassSurface className="p-8">
         <h1 className="text-4xl font-bold mb-2">
           <GradientText 
-            text={`Welcome, ${userName}!`}
             colors={['#3b82f6', '#8b5cf6']}
-          />
+          >
+            Welcome, {userName}!
+          </GradientText>
         </h1>
         <p className="text-muted">
           {userType === 'club' 
